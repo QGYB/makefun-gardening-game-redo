@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172522">
+  <title>Bramblewick Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./garden.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">❦</div>
+        <div><h1>Bramblewick Garden</h1><p>Four seasons to the Harvest Festival</p></div>
+      </div>
+      <div class="header-stats">
+        <div class="stat"><span>Garden level</span><strong id="level"></strong></div>
+        <div class="stat"><span>Festival score</span><strong id="score"></strong></div>
+        <div class="stat treasury"><span>Treasury</span><strong id="coins"></strong></div>
+        <button id="help" class="icon-button" aria-label="How to play" title="How to play">?</button>
+        <button id="sound" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♪</button>
+      </div>
+    </header>
+    <div class="garden-layout">
+      <aside class="panel seeds" aria-label="Seed inventory">
+        <div class="panel-heading"><h2>Seed Satchel</h2><p>Select seed · + to buy</p></div>
+        <div id="seed-list"></div>
+      </aside>
+      <section class="garden-window" aria-label="Village garden">
+        <canvas id="garden" width="760" height="510" aria-label="Garden beds and refill well"></canvas>
+        <div class="garden-key" aria-label="Plot legend">
+          <span><i class="sprout"></i>Sprout</span><span><i class="growing"></i>Growing</span>
+          <span><i class="ripe"></i>Ripe</span><span><i class="moist"></i>Soil moisture</span>
+        </div>
+        <div id="garden-note" class="garden-note" role="status"></div>
+        <section id="festival-overlay" class="festival-overlay" hidden aria-label="Harvest Festival results"></section>
+      </section>
+      <aside class="panel basket" aria-label="Harvest inventory and market">
+        <div class="panel-heading"><h2>Harvest Basket</h2><p id="basket-caption"></p></div>
+        <div class="market-heading"><span>Crop</span><span>Qty</span><span>Price</span></div>
+        <div id="market-list"></div>
+        <button id="sell" class="sell"></button>
+      </aside>
+    </div>
+    <div class="dock">
+      <section class="panel calendar" aria-label="Season calendar">
+        <div class="dock-heading"><h2 id="calendar-title"></h2><span id="calendar-weather"></span></div>
+        <div id="calendar-days"></div>
+        <div id="season-track"></div>
+      </section>
+      <section class="panel actions" aria-label="Gardening tools">
+        <div class="dock-heading"><h2>Garden Tools</h2><button id="refill" class="water-meter" title="Refill at the well"></button></div>
+        <div id="tools"></div>
+        <div id="day-report" class="day-report" aria-live="polite"></div>
+      </section>
+      <section class="panel progress" aria-label="Unlock and festival progress">
+        <div class="dock-heading"><h2>Festival Trail</h2><span id="tier"></span></div>
+        <div class="meter"><div id="festival-bar"></div></div>
+        <div id="unlock"></div>
+        <button id="end-day" class="end-day">End day <kbd>Space</kbd></button>
+      </section>
+    </div>
+  </main>
+  <dialog id="guide">
+    <form method="dialog"><button class="icon-button close" aria-label="Close guide">×</button></form>
+    <h2>The gardener’s almanac</h2>
+    <p>Start on day 1 and grow through four seven-day seasons. Finish day 28 to enter the Harvest Festival.</p>
+    <ul>
+      <li><strong>1 Plant.</strong> Choose a packet, then click an empty plot. The packet shows its favoured season and its minimum nights to ripen. Buy seeds with +.</li>
+      <li><strong>2 Water.</strong> A full watering lasts two nights. Refill at the well. The first refill each day is free and later fills cost 3 coins.</li>
+      <li><strong>3 Harvest.</strong> Gold labels mark ripe crops. Favourite-season harvests yield twice as much. Out-of-season growth runs at half speed.</li>
+      <li><strong>4 Compost.</strong> Spend 4 coins to give a watered crop one night of growth.</li>
+      <li><strong>5 Shoo.</strong> Click the green aphids to clear them. They stop growth and block harvest.</li>
+      <li><strong>Space.</strong> End the day. Rain fills soil, drizzle grants one moist night and heatwaves dry the beds.</li>
+    </ul>
+    <p>Sell your basket at today’s prices. Harvest 3, 7 and 12 plots to unlock the third bed, scarecrow and sprinkler. Festival points come from coins, total produce and distinct crops harvested.</p>
+    <button id="restart" type="button">Start a new garden</button>
+  </dialog>
+</body>
+</html>
